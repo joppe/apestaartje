@@ -67,7 +67,7 @@ export class Stage {
     );
   }
 
-  public getLayer(id): Layer {
+  public getLayer(id: string): Layer {
     const layerConfig = this._layerConfigs.find(
       (config: LayerConfig): boolean => {
         return config.id === id;

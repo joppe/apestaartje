@@ -197,6 +197,9 @@ importers:
       '@apestaartje/animation':
         specifier: workspace:*
         version: link:../../packages/lib/animation
+      '@apestaartje/array':
+        specifier: workspace:*
+        version: link:../../packages/lib/array
       '@apestaartje/color':
         specifier: workspace:*
         version: link:../../packages/lib/color
@@ -206,6 +209,9 @@ importers:
       '@apestaartje/geometry':
         specifier: workspace:*
         version: link:../../packages/lib/geometry
+      '@apestaartje/iterator':
+        specifier: workspace:*
+        version: link:../../packages/lib/iterator
       '@apestaartje/number':
         specifier: workspace:*
         version: link:../../packages/lib/number
