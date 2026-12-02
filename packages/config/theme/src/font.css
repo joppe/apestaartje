@@ -17,3 +17,14 @@
 
   --font-family: Sans-Serif;
 }
+
+h1 {
+  color: var(--heading-color);
+  font-size: 32px;
+  line-height: 1;
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+}

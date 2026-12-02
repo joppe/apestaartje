@@ -7,7 +7,7 @@ import { rand } from '@apestaartje/number/rand';
 import { random } from '@apestaartje/number/random';
 import { scale } from '@apestaartje/number/scale';
 
-import { text } from '../draw/shapes';
+import { text } from './draw/text';
 
 const POPULATION_SIZE = 200;
 const TARGET_PHRASE = 'to be or not to be';
@@ -271,6 +271,8 @@ const animator = new Animator((chronometer: Chronometer) => {
   return !dashboard.cleanup();
 });
 
-document.body.append(stage.element);
+export function render() {
+  animator.start();
 
-animator.start();
+  return stage.element;
+}

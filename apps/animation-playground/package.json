@@ -23,9 +23,11 @@
     "@apestaartje/array": "workspace:*",
     "@apestaartje/color": "workspace:*",
     "@apestaartje/dom": "workspace:*",
+    "@apestaartje/element": "workspace:*",
     "@apestaartje/geometry": "workspace:*",
     "@apestaartje/iterator": "workspace:*",
-    "@apestaartje/number": "workspace:*"
+    "@apestaartje/number": "workspace:*",
+    "@apestaartje/theme": "workspace:*"
   },
   "devDependencies": {
     "@apestaartje/vitest-config": "workspace:*",

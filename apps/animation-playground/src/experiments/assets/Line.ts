@@ -2,7 +2,7 @@ import type { Chronometer } from '@apestaartje/animation/animator/Chronometer';
 import type { Asset } from '@apestaartje/animation/stage/Asset';
 import type { Vector } from '@apestaartje/geometry/vector/Vector';
 
-import { line } from '../draw/shapes';
+import { line } from '../draw/line';
 
 type LineProps = {
   start: Vector;

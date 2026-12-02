@@ -1,11 +1,10 @@
 import type { Chronometer } from '@apestaartje/animation/animator/Chronometer';
 import type { Asset } from '@apestaartje/animation/stage/Asset';
 import type { Rectangle } from '@apestaartje/geometry/rectangle/Rectangle';
-import { type Vector } from '@apestaartje/geometry/vector/Vector';
 import { distance } from '@apestaartje/geometry/vector/distance';
+import { type Vector } from '@apestaartje/geometry/vector/Vector';
 
-import { circle } from '../draw/shapes';
-
+import { circle } from '../draw/circle';
 import { Movable } from './Movable';
 
 type Appearance = {
@@ -44,6 +43,10 @@ export class Ball extends Movable implements Asset {
 
   set position(position: Vector) {
     this._position = position;
+  }
+
+  get velocity(): Vector {
+    return this._velocity;
   }
 
   set velocity(velocity: Vector) {

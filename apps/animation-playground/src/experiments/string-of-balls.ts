@@ -4,10 +4,9 @@ import { add } from '@apestaartje/geometry/vector/add';
 import { subtract } from '@apestaartje/geometry/vector/subtract';
 import type { Vector } from '@apestaartje/geometry/vector/Vector';
 
-import { Ball } from '../objects/Ball';
-import { Line } from '../objects/Line';
-import { Mouse } from '../util/Mouse';
-import '../style.css';
+import { Ball } from './assets/Ball';
+import { Line } from './assets/Line';
+import { Mouse } from './helpers/Mouse';
 
 const stageSize = { width: 800, height: 600 };
 const count = 10;
@@ -79,6 +78,7 @@ const animator = new Animator((chronometer) => {
   if (state.active === null && mouse.isPressed) {
     // find circle under mouse
     const circle = circles.find((c) => c.isPointInside(mouse.position));
+    console.log('mouseIsPressed', circle, mouse.position);
 
     if (circle) {
       state.active = circle;
@@ -105,6 +105,8 @@ const animator = new Animator((chronometer) => {
   return true;
 });
 
-document.body.append(stage.element);
+export function render() {
+  window.setTimeout(() => animator.start(), 200);
 
-animator.start();
+  return stage.element;
+}

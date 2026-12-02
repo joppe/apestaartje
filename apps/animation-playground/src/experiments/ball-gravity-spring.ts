@@ -3,14 +3,12 @@ import { Stage } from '@apestaartje/animation/stage/Stage';
 import { add } from '@apestaartje/geometry/vector/add';
 import { subtract } from '@apestaartje/geometry/vector/subtract';
 
-import { Ball } from '../objects/Ball';
-import { Line } from '../objects/Line';
-import { Spring } from '../objects/Spring';
-import '../style.css';
-import { Mouse } from '../util/Mouse';
+import { Ball } from './assets/Ball';
+import { Line } from './assets/Line';
+import { Spring } from './assets/Spring';
+import { Mouse } from './helpers/Mouse';
 
 const stageSize = { width: 800, height: 600 };
-
 const stage = new Stage(stageSize);
 const foreground = stage.createLayer('foreground', 10);
 const mouse = new Mouse(stage.element);
@@ -108,6 +106,8 @@ const animator = new Animator((chronometer) => {
   return true;
 });
 
-document.body.append(stage.element);
+export function render() {
+  animator.start();
 
-animator.start();
+  return stage.element;
+}

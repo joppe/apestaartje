@@ -2,12 +2,10 @@ import { Animator } from '@apestaartje/animation/animator/Animator';
 import { Stage } from '@apestaartje/animation/stage/Stage';
 import { scale } from '@apestaartje/geometry/vector/scale';
 
-import { Ball } from '../objects/Ball';
-import '../style.css';
-import { Mouse } from '../util/Mouse';
+import { Ball } from './assets/Ball';
+import { Mouse } from './helpers/Mouse';
 
 const stageSize = { width: 800, height: 600 };
-
 const c = 0.1; // Coefficient of friction
 const stage = new Stage(stageSize);
 const foreground = stage.createLayer('foreground', 10);
@@ -72,6 +70,8 @@ const animator = new Animator((chronometer) => {
   return true;
 });
 
-document.body.append(stage.element);
+export function render() {
+  animator.start();
 
-animator.start();
+  return stage.element;
+}

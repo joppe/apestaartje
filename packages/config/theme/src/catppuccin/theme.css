@@ -159,3 +159,9 @@
   inherits: false;
   initial-value: transparent;
 }
+
+:root {
+  --background-color: var(--base);
+  --heading-color: var(--mauve);
+  --color: var(--text);
+}

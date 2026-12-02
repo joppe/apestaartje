@@ -1,7 +1,7 @@
 import { type Asset } from '@apestaartje/animation/stage/Asset';
 import { type Vector } from '@apestaartje/geometry/vector/Vector';
 
-import { circle } from '../../draw/shapes';
+import { circle } from '../../draw/circle';
 import { Movable } from '../Movable';
 
 type ParticleProps = {

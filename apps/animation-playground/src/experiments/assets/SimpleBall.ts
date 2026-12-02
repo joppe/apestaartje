@@ -2,7 +2,7 @@ import type { Chronometer } from '@apestaartje/animation/animator/Chronometer';
 import type { Asset } from '@apestaartje/animation/stage/Asset';
 import type { Vector } from '@apestaartje/geometry/vector/Vector';
 
-import { circle } from '../draw/shapes';
+import { circle } from '../draw/circle';
 
 type SimpleBallProps = {
   position: Vector;

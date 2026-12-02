@@ -2,11 +2,9 @@ import { Animator } from '@apestaartje/animation/animator/Animator';
 import type { Chronometer } from '@apestaartje/animation/animator/Chronometer';
 import { Stage } from '@apestaartje/animation/stage/Stage';
 
-import { SelfSteeringVehicle } from '../objects/SelfSteeringVehicle';
-import '../style.css';
+import { SelfSteeringVehicle } from './assets/SelfSteeringVehicle';
 
 const stageSize = { width: 800, height: 600 };
-
 const stage = new Stage(stageSize);
 const foreground = stage.createLayer('foreground', 10);
 
@@ -39,6 +37,8 @@ const animator = new Animator(
   (chronometer: Chronometer) => chronometer.count % 3 === 0,
 );
 
-document.body.append(stage.element);
+export function render() {
+  animator.start();
 
-animator.start();
+  return stage.element;
+}
