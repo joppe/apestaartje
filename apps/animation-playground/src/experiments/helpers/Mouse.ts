@@ -1,8 +1,10 @@
 import type { Point } from '@apestaartje/geometry/point/Point';
 
 export class Mouse {
+  private readonly _element: HTMLElement;
   private _position: Point;
   private _isPressed = false;
+  private _boundingBox: DOMRect | undefined;
 
   get position(): Point {
     return this._position;
@@ -12,30 +14,45 @@ export class Mouse {
     return this._isPressed;
   }
 
-  public constructor(element: HTMLElement) {
-    this._position = { x: 0, y: 0 };
+  get boundingBox(): DOMRect {
+    if (this._boundingBox === undefined) {
+      this._boundingBox = this._element.getBoundingClientRect();
 
-    this.attachListeners(element);
+      window.addEventListener('resize', () => {
+        this._boundingBox = this._element.getBoundingClientRect();
+      });
+    }
+
+    return this._boundingBox;
   }
 
-  private attachListeners(element: HTMLElement): void {
-    const rect = element.getBoundingClientRect();
+  public constructor(element: HTMLElement) {
+    this._element = element;
+    this._position = { x: 0, y: 0 };
 
-    const moveHandle = (event: MouseEvent): void => {
-      this._position.x = event.clientX - rect.left;
-      this._position.y = event.clientY - rect.top;
-    };
+    this.attachListeners();
+  }
 
-    const mousedownHandle = (): void => {
-      this._isPressed = true;
-    };
-    const mouseupHandle = (): void => {
-      this._isPressed = false;
-    };
+  private moveHandle(event: MouseEvent): void {
+    this._position.x = event.clientX - this.boundingBox.left;
+    this._position.y = event.clientY - this.boundingBox.top;
+  }
 
-    element.addEventListener('mousemove', moveHandle);
-    element.addEventListener('mouseenter', moveHandle);
-    element.addEventListener('mousedown', mousedownHandle);
-    element.addEventListener('mouseup', mouseupHandle);
+  private mousedownHandle(): void {
+    this._isPressed = true;
+  }
+
+  private mouseupHandle(): void {
+    this._isPressed = false;
+  }
+
+  private attachListeners(): void {
+    this._element.addEventListener('mousemove', this.moveHandle.bind(this));
+    this._element.addEventListener('mouseenter', this.moveHandle.bind(this));
+    this._element.addEventListener(
+      'mousedown',
+      this.mousedownHandle.bind(this),
+    );
+    this._element.addEventListener('mouseup', this.mouseupHandle.bind(this));
   }
 }

@@ -78,7 +78,6 @@ const animator = new Animator((chronometer) => {
   if (state.active === null && mouse.isPressed) {
     // find circle under mouse
     const circle = circles.find((c) => c.isPointInside(mouse.position));
-    console.log('mouseIsPressed', circle, mouse.position);
 
     if (circle) {
       state.active = circle;
@@ -106,7 +105,7 @@ const animator = new Animator((chronometer) => {
 });
 
 export function render() {
-  window.setTimeout(() => animator.start(), 200);
+  animator.start();
 
   return stage.element;
 }
