@@ -1,6 +1,7 @@
 import { Animator } from '@apestaartje/animation/animator/Animator';
 import { Stage } from '@apestaartje/animation/stage/Stage';
 import { scale } from '@apestaartje/geometry/vector/scale';
+import { catppuccin } from '@apestaartje/theme/catppuccin/theme';
 
 import { Ball } from './assets/Ball';
 import { Mouse } from './helpers/Mouse';
@@ -15,7 +16,7 @@ const balls = [
   new Ball({
     position: { x: 400, y: 100 },
     appearance: {
-      color: 'blue',
+      color: catppuccin.sky,
     },
     edges: {
       topLeft: { x: 0, y: 0 },
@@ -26,7 +27,7 @@ const balls = [
   new Ball({
     position: { x: 100, y: 100 },
     appearance: {
-      color: 'red',
+      color: catppuccin.teal,
     },
     edges: {
       topLeft: { x: 0, y: 0 },

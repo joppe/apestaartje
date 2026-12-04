@@ -1,9 +1,9 @@
 import { element } from '@apestaartje/element/element';
 
-import { render } from '../experiments/genetic-algorithms';
+import { render } from '../experiments/genetic-algorithm-phrase-finding';
 import styles from './page.module.css';
 
-export default function selfSteeringVehicle(): HTMLElement {
+export default function phraseFinding(): HTMLElement {
   function ref(root: HTMLElement) {
     root.appendChild(render());
   }

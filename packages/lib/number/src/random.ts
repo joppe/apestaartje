@@ -4,7 +4,7 @@ import { rand } from './rand';
  * Generate a random integer
  * min <= value <= max
  */
-export function random(min: number, max: number): number {
+export function random(min: number, max: number, useFoating = false): number {
   const diff: number = max - min;
 
   if (diff < 0) {
@@ -13,5 +13,11 @@ export function random(min: number, max: number): number {
     );
   }
 
-  return min + Math.round(rand() * diff);
+  const result = min + rand() * diff;
+
+  if (useFoating) {
+    return result;
+  }
+
+  return Math.round(result);
 }

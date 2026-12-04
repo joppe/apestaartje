@@ -1,22 +1,7 @@
-import { element } from '@apestaartje/element/element';
-
 import type { Page, Route, RouterConfig } from './types';
 
-export function notFoundPage(): HTMLElement {
-  return element([
-    'div',
-    { class: 'not-found' },
-    [['h1', undefined, '404 — Page not found']],
-  ]);
-}
-
-export function errorPage(): HTMLElement {
-  return element([
-    'div',
-    { class: 'not-found' },
-    [['h1', undefined, '500 — error']],
-  ]);
-}
+import { errorPage } from './errorPage';
+import { notFoundPage } from './notFoundPage';
 
 export function router(config: RouterConfig, root: HTMLElement) {
   function findRoute(path: string): Route | undefined {

@@ -16,9 +16,14 @@ export const experiments = [
     title: 'String Of Balls',
   },
   {
-    slug: '/genetic-algorithms',
-    file: './pages/genetic-algorithms.ts',
-    title: 'Genetic Algorithms',
+    slug: '/genetic-algorithms-phrase-finding',
+    file: './pages/genetic-algorithm-phrase-finding.ts',
+    title: 'Genetic Algorithm: Prhase Finding',
+  },
+  {
+    slug: '/genetic-algorithms-smart-rockets',
+    file: './pages/genetic-algorithm-smart-rockets.ts',
+    title: 'Genetic Algorithm: Smart Rockets',
   },
   {
     slug: '/self-steering-vehicle',

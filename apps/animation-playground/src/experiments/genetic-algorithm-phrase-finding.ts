@@ -14,7 +14,7 @@ const TARGET_PHRASE = 'to be or not to be';
 const MUTATION_RATE = 0.01;
 
 function randomCharacter() {
-  const index = random(63, 122);
+  const index = random(63, 123);
 
   if (index === 63) {
     return ' ';
@@ -56,7 +56,7 @@ class DNA {
       return score;
     }, 0);
 
-    this._fitness = score / target.length;
+    this._fitness = (score * score) / (target.length * target.length);
 
     return this._fitness;
   }
